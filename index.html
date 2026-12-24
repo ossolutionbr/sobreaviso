@@ -6,7 +6,7 @@
 <html lang="pt-BR" data-repo="" data-dados="escala.json" data-dominios="ossolutionbr.github.io oliveirabrl.github.io">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6IB2UKJUZPJXYx7N7Zl0g4UXEPDBFIs1aLW/tiZG/B8='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self' https://api.github.com https://*.github.io https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vCBX6LNLQqs1E3UR1JpNJ5lWG8UCEjy6TBBleLelftU='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self' https://api.github.com https://*.github.io https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -109,6 +109,8 @@ footer button{border:0;background:none;font-size:12px;font-weight:500;color:var(
 .menu{display:grid;gap:7px}.menu button{text-align:left;padding:10px 12px}.menu small{display:block;font-weight:500;color:var(--sub);font-size:13px}
 .it{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--linha);padding:5px 0}.it>span{flex:1}.it button{padding:4px 9px;font-size:13px}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:5px 4px;border-bottom:1px solid var(--linha);text-align:right}th:first-child,td:first-child{text-align:left}th{font-size:13px;color:var(--sub)}
+/* o campo de arquivo cobre o botão inteiro: qualquer toque abre os Arquivos do celular */
+.esco{position:relative;background:var(--cor);color:#fff;border-radius:9px;font-weight:600;text-align:center;padding:12px}.esco input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0;font-size:16px}.esco:focus-within{outline:3px solid var(--ocre);outline-offset:1px}
 /* janelas */
 dialog{border:1px solid var(--linha);border-radius:14px;padding:18px;width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;color:var(--txt)}
 dialog::backdrop{background:rgba(30,20,30,.45)}
@@ -187,7 +189,7 @@ legend{font-weight:700;font-size:14px;padding:0 5px}
   </aside>
   <div id="imp"></div>
  </main>
- <footer><span id="lic"></span><span class="esc"><button data-a="ajuda">Ajuda</button><button data-a="priv">Privacidade</button><button data-a="sair">Sair</button> v1.4.0</span><span class="os">Desenvolvido por <b>OS</b> <u>|</u> SOLUTION</span></footer>
+ <footer><span id="lic"></span><span class="esc"><button data-a="ajuda">Ajuda</button><button data-a="priv">Privacidade</button><button data-a="sair">Sair</button> v1.4.1</span><span class="os">Desenvolvido por <b>OS</b> <u>|</u> SOLUTION</span></footer>
 </div>
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" hidden></div>
@@ -409,7 +411,7 @@ const F={
   fechar();desenhar();toast(ac||gh?'Senhas novas valem depois de publicar.':'Ajustes salvos. Falta publicar.')},
  async gestor(f){const b=f.querySelector('.p');b.disabled=true;const g=await achaGestor(f.s.value);b.disabled=false;if(!g){f.querySelector('.erro').textContent='Senha do gestor incorreta.';return}await entraGestor(g,f.s.value)},
  async colar(f){conferir(lerTexto(f.t.value))},
- async arquivo(f){const b=f.querySelector('.p'),a=f.a.files[0];if(!a)return;b.disabled=true;b.textContent='Lendo…';try{conferir(await lerArquivo(a))}catch(e){toast(e.message&&!/^[A-Z][a-z]+Error/.test(e.name+'')||e.name==='Error'?e.message:'Não consegui ler esta planilha.',8000)}b.disabled=false;b.textContent='Ler planilha'},
+ async arquivo(f){const a=f.a.files[0],t=$('#escT');if(!a)return;t.textContent='Lendo…';try{conferir(await lerArquivo(a))}catch(e){toast(e.constructor===Error?e.message:'Não consegui ler esta planilha.',8000)}f.a.value='';if(t.isConnected)t.textContent='Escolher planilha'},
  async trazer(f){const ks=[...f.querySelectorAll('[name=k]:checked')].map(e=>e.value),l=imp.filter(x=>ks.includes(x.s.slice(0,7)));if(!l.length)return toast('Marque pelo menos um mês.');
   let nv=0,es=0;const vis=new Set;mudar(()=>{for(const x of l){const ids=x.nomes.map(n=>{let p=ativos().find(p=>sa(p.nome)===sa(n));if(!p){p={id:crypto.randomUUID().slice(0,8),nome:n.slice(0,60),funcao:'',tel:x.nomes.length===1?x.tel:'',wa:true,cor:CORES[D.pessoas.length%CORES.length],uf:'',c:0,ativo:true};D.pessoas.push(p);nv++}else if(!p.tel&&x.nomes.length===1)p.tel=x.tel;return p.id});
    const ja=vis.has(x.s),d=D.dias[x.s]={p:[...new Set([...(ja?D.dias[x.s].p:[]),...ids])].slice(0,20),...(ja&&D.dias[x.s].n&&{n:D.dias[x.s].n}),...(ja&&D.dias[x.s].i&&{i:D.dias[x.s].i,f:D.dias[x.s].f})};vis.add(x.s);const fe=feriado(x.s),ob=x.n&&(!fe||sa(x.n)!==sa(fe))&&!(fe&&!/·/.test(x.n)&&sa(fe).includes(sa(x.n)))?x.n.replace(fe+' · ',''):'';if(ob&&sa(ob)!==sa('Ano Novo'))d.n=ob.slice(0,60);
@@ -482,7 +484,7 @@ function planilha(ks){const x=t=>esc(String(t).replace(/[\u0000-\u0008\u000b\u00
   ['xl/styles.xml',X+`<styleSheet xmlns="${ns}spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="[$-416]dddd\\,\\ d\\ &quot;de&quot;\\ mmmm\\ &quot;de&quot;\\ yyyy"/></numFmts><fonts count="3">${F(0,'1A1C1E')}${F(1,'1A1C1E')}${F(1,'1F3B73')}</fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDCE4F2"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border>${B}</border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="8"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>${xf(164,0)}${xf(164,1)}${xf(49,0)}${xf(49,1)}${xf(20,0)}${xf(20,1)}${xf(0,2,1)}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
   ...ab.map((t,i)=>['xl/worksheets/sheet'+(i+1)+'.xml',t])])}
 const mesesCom=()=>[...new Set(Object.keys(D.dias).filter(s=>D.dias[s].p.length).map(s=>s.slice(0,7)))].sort();
-function dlgColar(){const at=ano+'-'+p2(mes+1),ms=[...new Set([...mesesCom(),at])].sort();abrir(`<h2>Planilha</h2><div class="f"><form data-f="arquivo"><fieldset><legend>Importar</legend><label>Arquivo do Excel (.xlsx) ou .csv<input type="file" name="a" required accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv"></label><p class="sub">Lê todas as abas e meses do arquivo. Colunas: data, nome, celular, hora de início e hora de fim. Quem não está na equipe é cadastrado. Você confere antes de gravar.</p><button class="p">Ler planilha</button></fieldset></form><details><summary style="cursor:pointer;font-weight:600">Prefiro copiar e colar</summary><form data-f="colar" style="margin-top:8px"><textarea name="t" rows="6" required placeholder="terça-feira, 1 de dezembro de 2026    Nome    (71) 90000-0000    18:00    07:59"></textarea><button>Ler texto colado</button></form></details><form data-f="exportar"><fieldset><legend>Exportar para o Excel</legend><div class="lin"><label>De<select name="a">${ms.map(k=>`<option value="${k}" ${k===at?'selected':''}>${MES[+k.slice(5)-1]} ${k.slice(0,4)}</option>`).join('')}</select></label><label>Até<select name="b">${ms.map(k=>`<option value="${k}" ${k===at?'selected':''}>${MES[+k.slice(5)-1]} ${k.slice(0,4)}</option>`).join('')}</select></label></div><p class="sub">Uma aba por mês. Pode mudar no Excel e importar de volta. O arquivo não tem senha: guarde com cuidado.</p><button>Baixar planilha</button></fieldset></form><div class="fim"><button data-a="mais">Voltar</button><button data-a="fechar">Fechar</button></div></div>`)}
+function dlgColar(){const at=ano+'-'+p2(mes+1),ms=[...new Set([...mesesCom(),at])].sort();abrir(`<h2>Planilha</h2><div class="f"><form data-f="arquivo"><fieldset><legend>Importar</legend><div class="esco"><span id="escT">Escolher planilha</span><input type="file" name="a" aria-label="Escolher planilha do Excel ou CSV" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv"></div><p class="sub">Excel (.xlsx) ou .csv. Lê todas as abas e meses do arquivo. Colunas: data, nome, celular, hora de início e hora de fim. Quem não está na equipe é cadastrado. Você confere antes de gravar.</p></fieldset></form><details><summary style="cursor:pointer;font-weight:600">Prefiro copiar e colar</summary><form data-f="colar" style="margin-top:8px"><textarea name="t" rows="6" required placeholder="terça-feira, 1 de dezembro de 2026    Nome    (71) 90000-0000    18:00    07:59"></textarea><button>Ler texto colado</button></form></details><form data-f="exportar"><fieldset><legend>Exportar para o Excel</legend><div class="lin"><label>De<select name="a">${ms.map(k=>`<option value="${k}" ${k===at?'selected':''}>${MES[+k.slice(5)-1]} ${k.slice(0,4)}</option>`).join('')}</select></label><label>Até<select name="b">${ms.map(k=>`<option value="${k}" ${k===at?'selected':''}>${MES[+k.slice(5)-1]} ${k.slice(0,4)}</option>`).join('')}</select></label></div><p class="sub">Uma aba por mês. Pode mudar no Excel e importar de volta. O arquivo não tem senha: guarde com cuidado.</p><button>Baixar planilha</button></fieldset></form><div class="fim"><button data-a="mais">Voltar</button><button data-a="fechar">Fechar</button></div></div>`)}
 
 /* ---------- avisos automáticos (programa na conta Google da empresa) ---------- */
 const URLAV=/^https:\/\/script\.google\.com\/(a\/)?macros\/[\w./-]+\/exec$/;
@@ -564,7 +566,10 @@ async function publicar(forcar=false){
  finally{ocupado=false;desenhar()}}
 let envBase='';
 async function mesmaBase(c){try{return JSON.stringify(JSON.parse(dec.decode(un64(c.replace(/\s/g,'')))))===JSON.stringify(JSON.parse(envBase))}catch{return false}}
-function arquivo(nome,txt,tipo){if(DEMO)return toast('Disponível na versão publicada.');const a=document.createElement('a');a.href=URL.createObjectURL(txt instanceof Blob?txt:new Blob([txt],{type:tipo}));a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+async function arquivo(nome,txt,tipo){if(DEMO)return toast('Disponível na versão publicada.');const b=txt instanceof Blob?txt:new Blob([txt],{type:tipo});
+ /* no iPhone e no iPad, a folha de compartilhar é o jeito certo de salvar em Arquivos */
+ if(/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1){const q=new File([b],nome,{type:b.type});if(!nome.endsWith('.ics')&&navigator.canShare?.({files:[q]}))try{return await navigator.share({files:[q]})}catch(e){if(e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nome;a.hidden=true;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},120000)}
 async function baixar(){arquivo('escala.json',await envelope(),'application/json');if(!DEMO&&!REPO)toast('Envie o escala.json para o site, no lugar do antigo.',7000)}
 
 /* ---------- agenda e texto ---------- */
@@ -622,6 +627,7 @@ for(const t of['pointerup','pointercancel'])addEventListener(t,()=>{if(pint?.lig
 function avisa(l){const p=pessoa(sel),o=l.sort().map(s=>[s,alertas(s,p)]).filter(x=>x[1].length);if(o.length)return toast(`${p.nome} foi escalado(a), mas atenção. `+o.slice(0,3).map(([s,a])=>curta(s)+': '+a.join('; ')).join('. ')+(o.length>3?`. E mais ${o.length-3}.`:'.'),9000);
  const f=l.length===1&&fers(l[0]);if(f&&f.length)toast(`${curta(l[0])} é feriado em outro lugar: ${f.map(txtF).join('; ')}.`,7000)}
 document.addEventListener('input',e=>{const t=e.target,f=t.form;if(!f)return;if(t.dataset.uf!==undefined){f.cid.value='';f.querySelector('datalist').innerHTML=listaC(t.value)}if(t.name==='uf'&&t.dataset.uf!==undefined||t.name==='cid')f.querySelector('#infC').innerHTML=infoC(achaC(f.uf.value,f.cid.value));if(t.dataset.q!==undefined)f.b.innerHTML=opT(t.value);if(f.dataset.f==='relatorio'&&f.a.value&&f.b.value)tabRel()});
+document.addEventListener('change',e=>{if(e.target.type==='file'&&e.target.form?.dataset.f==='arquivo')F.arquivo(e.target.form)});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(f.dataset.f)F[f.dataset.f](f);else entrar()});
 addEventListener('keydown',e=>{if(!D||$('#dlg').open||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowLeft')ir(-1);if(e.key==='ArrowRight')ir(1);if(e.key==='Escape'&&sel){sel=null;desenhar()}if(gestor&&(e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();A.desfazer()}});
 $('#verS').onchange=e=>$('#senha').type=e.target.checked?'text':'password';
