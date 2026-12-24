@@ -6,7 +6,7 @@
 <html lang="pt-BR" data-repo="" data-dados="escala.json" data-dominios="ossolutionbr.github.io oliveirabrl.github.io">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-j/FnReW1tgojs1NV61vlynJvbuwvfz2XBfo2tlKWzt8='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self' https://api.github.com https://*.github.io https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vF5Wq8TIl78ouDnJM/U6qo2Yl2IGF47MEFkYwJS2yTQ='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self' https://api.github.com https://*.github.io https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -187,7 +187,7 @@ legend{font-weight:700;font-size:14px;padding:0 5px}
   </aside>
   <div id="imp"></div>
  </main>
- <footer><span id="lic"></span><span class="esc"><button data-a="gestor" id="btG">Sou gestor</button><button data-a="ajuda">Ajuda</button><button data-a="priv">Privacidade</button><button data-a="sair">Sair</button> v1.3.0</span><span class="os">Desenvolvido por <b>OS</b> <u>|</u> SOLUTION</span></footer>
+ <footer><span id="lic"></span><span class="esc"><button data-a="ajuda">Ajuda</button><button data-a="priv">Privacidade</button><button data-a="sair">Sair</button> v1.3.1</span><span class="os">Desenvolvido por <b>OS</b> <u>|</u> SOLUTION</span></footer>
 </div>
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" hidden></div>
@@ -294,13 +294,13 @@ function desenhar(){
  $('#mesTit').textContent=MES[mes]+' de '+ano;
  $('#acoes').innerHTML=gestor
   ?`<button data-a="desfazer" ${desfaz.length?'':'disabled'}>Desfazer</button><button data-a="rodizio">Rodízio</button><button data-a="mais">Mais</button><button class="p" data-a="publicar" ${sujo&&!ocupado?'':'disabled'}>${ocupado?'Publicando…':'Publicar'}</button><button data-a="sairG">Sair</button>`
-  :`<button data-a="copiar">Copiar</button><button data-a="imprimir">Imprimir</button>`;
+  :`<button data-a="copiar">Copiar</button><button data-a="imprimir">Imprimir</button><button data-a="gestor" ${D.inicial||!ativos().length?'class="p"':''}>Gestor</button>`;
  const ag=agora(),v=ag.s,t=turno(v),hj=doDia(v),pr=doDia(soma(v,1)),h0=hojeBR(),qd=s=>s===h0?'hoje':s===soma(h0,1)?'amanhã':curta(s),fh=fers(h0).filter(x=>x.t==='g'||x.t==='m');
  const li=hj.map((p,i)=>`<div class="pes"><div><strong>${D.ordem&&hj.length>1?i+1+'º ':''}${esc(p.nome)}</strong><span>${esc(p.funcao)}${p.funcao&&p.tel?' · ':''}<span style="white-space:nowrap">${esc(p.tel)}</span></span></div>${links(p)}</div>`).join('')||'<div class="pes"><strong>Ninguém escalado</strong></div>';
  $('#agora').innerHTML=(ag.sim?`<h3>De sobreaviso agora</h3><div id="gl">${li}</div><p>Até ${qd(t.s2)}, ${t.f}. Depois: ${esc(pr.map(curto).join(', ')||'ninguém escalado')}</p>`
   :`<h3>Sem sobreaviso neste horário</h3><p>Próximo: ${qd(v)}, das ${t.i} às ${t.f}</p><div id="gl">${li}</div>`)+(fh.length?`<p><b>Hoje é feriado:</b> ${esc(fh.map(txtF).join('; '))}</p>`:'');
  $('#aviso').hidden=!D.aviso;$('#aviso').textContent=D.aviso;
- $('#btG').hidden=gestor;equipe();faixa();document.body.classList.toggle('ed',gestor);
+ equipe();faixa();document.body.classList.toggle('ed',gestor);
  $('#lic').textContent=DEMO?'Versão de demonstração':'Atualizado em '+(D.em?new Date(D.em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'—');
  $('#imp').innerHTML=ativos().map(p=>`<span><b>${esc(p.nome)}</b> ${esc([p.funcao,p.tel].filter(Boolean).join(' · '))}</span>`).join('')+`<span>${horTxt()} Horário de Brasília.</span>`;
  grade();
@@ -561,7 +561,7 @@ const A={
  esqueceTk(){ls.s('.tk',null);token='';fechar();toast('Chave apagada deste aparelho.')},
  recarregar:()=>carregar(true),
  sair(){ls.s('.k',null);sujo=false;location.reload()},
- ajuda(){abrir('<h2>Ajuda</h2><div class="f"><p><b>Para consultar:</b> o quadro colorido mostra quem atende agora. Toque num dia para ver os contatos. Toque no seu nome para ver só os seus dias e pôr na agenda do celular.</p><p><b>Para editar:</b> entre com a senha de gestor (ou toque em “Sou gestor”, no rodapé), escolha um nome e toque nos dias, ou arraste para marcar vários. O Rodízio preenche o mês sozinho e pula férias e folgas. Em Mais ficam horários, quantidade por dia, feriados, avisos automáticos, relatório e gestores. No fim, Publicar.</p><p><b>Marcas:</b> F é feriado na cidade ou no estado da pessoa; ! é ausência. São avisos: nada impede de escalar.</p><p>Se o telefone de alguém mudar, só o gestor pode corrigir.</p><div class="fim"><button data-a="fechar">Fechar</button></div></div>')},
+ ajuda(){abrir('<h2>Ajuda</h2><div class="f"><p><b>Para consultar:</b> o quadro colorido mostra quem atende agora. Toque num dia para ver os contatos. Toque no seu nome para ver só os seus dias e pôr na agenda do celular.</p><p><b>Para editar:</b> entre com a senha de gestor (ou toque em Gestor, no alto), escolha um nome e toque nos dias, ou arraste para marcar vários. O Rodízio preenche o mês sozinho e pula férias e folgas. Em Mais ficam horários, quantidade por dia, feriados, avisos automáticos, relatório e gestores. No fim, Publicar.</p><p><b>Marcas:</b> F é feriado na cidade ou no estado da pessoa; ! é ausência. São avisos: nada impede de escalar.</p><p>Se o telefone de alguém mudar, só o gestor pode corrigir.</p><div class="fim"><button data-a="fechar">Fechar</button></div></div>')},
  priv(){abrir('<h2>Privacidade</h2><div class="f"><p>Esta página guarda nome, função, telefone de contato, cidade de trabalho e períodos de férias ou folga da equipe, só para informar quem está de sobreaviso. A empresa dona da escala é a responsável por esses dados.</p><p>Os dados ficam criptografados e só abrem com senha. Não há cookies, anúncios nem rastreamento. O serviço que hospeda a página recebe o endereço IP de quem acessa, como em qualquer site.</p><p>Se os avisos automáticos estiverem ligados, e-mail e WhatsApp da equipe ficam na conta Google da empresa, só para enviar os lembretes. O WhatsApp só é usado com autorização da pessoa.</p><p>“Lembrar neste aparelho” guarda o acesso neste navegador. Use Sair para apagar.</p><div class="fim"><button data-a="fechar">Fechar</button></div></div>')}
 };
 function fimG(){gestor=false;av=avE=null;avPr='';eu=null;senhaG='';token='';sujo=false;desfaz=[];sel=null;querPub=false}
