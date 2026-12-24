@@ -6,7 +6,7 @@
 <html lang="pt-BR" data-repo="" data-dados="escala.json" data-dominios="ossolutionbr.github.io oliveirabrl.github.io">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vCBX6LNLQqs1E3UR1JpNJ5lWG8UCEjy6TBBleLelftU='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self' https://api.github.com https://*.github.io https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-G1qi2l5fMLSMQyNgfPiWp1IoWcCj6H4pMnee5JGjYOs='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self' https://api.github.com https://*.github.io https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -189,7 +189,7 @@ legend{font-weight:700;font-size:14px;padding:0 5px}
   </aside>
   <div id="imp"></div>
  </main>
- <footer><span id="lic"></span><span class="esc"><button data-a="ajuda">Ajuda</button><button data-a="priv">Privacidade</button><button data-a="sair">Sair</button> v1.4.1</span><span class="os">Desenvolvido por <b>OS</b> <u>|</u> SOLUTION</span></footer>
+ <footer><span id="lic"></span><span class="esc"><button data-a="ajuda">Ajuda</button><button data-a="priv">Privacidade</button><button data-a="sair">Sair</button> v1.5.0</span><span class="os">Desenvolvido por <b>OS</b> <u>|</u> SOLUTION</span></footer>
 </div>
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" hidden></div>
@@ -360,7 +360,7 @@ const infoC=c=>{if(FBerro)return'Lista de cidades indisponível agora. Confira a
 /* devolve {uf,c} ou null se a cidade digitada não existe */
 const lerC=f=>{const uf=f.uf.value,n=f.cid.value,c=achaC(uf,n);if(n.trim()&&!c){toast(uf?'Não achei essa cidade em '+uf+'. Escolha na lista.':'Escolha o estado da cidade.');return null}return{uf,c}};
 function dlgPessoa(p){const novo=!p;p||={nome:'',funcao:'',tel:'',wa:true,cor:CORES.find(c=>!ativos().some(q=>q.cor===c))||CORES[D.pessoas.length%CORES.length]};
- abrir(`<h2>${novo?'Nova pessoa':'Editar pessoa'}</h2><form data-f="pessoa" data-id="${esc(p.id||'')}"><label>Nome<input name="nome" required maxlength="60" value="${esc(p.nome)}"></label><div class="lin"><label>Função ou setor<input name="funcao" maxlength="40" value="${esc(p.funcao)}" placeholder="Ex.: Enfermagem"></label><label style="flex:0 1 80px">Cor<input type="color" name="cor" value="${p.cor}"></label></div><label>Telefone com DDD<input name="tel" type="tel" maxlength="25" value="${esc(p.tel)}" placeholder="(79) 90000-0000"></label><p class="sub"><b>Onde trabalha</b> (para avisar dos feriados)</p>${campoC(p.uf||'',p.c)}<label class="l"><input type="checkbox" name="wa" ${p.wa?'checked':''}>Este número tem WhatsApp</label><p class="sub">O telefone aparece para todos que têm a senha, inclusive clientes. Prefira o número da empresa. Não cadastre CPF nem dados de pacientes.</p><div class="fim">${novo?'':'<button type="button" data-a="remover" style="color:var(--alerta);margin-right:auto">Remover</button>'}${FIM}<button class="p">Salvar</button></div></form>`)}
+ abrir(`<h2>${novo?'Nova pessoa':'Editar pessoa'}</h2><form data-f="pessoa" data-id="${esc(p.id||'')}"><label>Nome<input name="nome" required maxlength="60" value="${esc(p.nome)}"></label><div class="lin"><label>Função ou setor<input name="funcao" maxlength="40" value="${esc(p.funcao)}" placeholder="Ex.: Enfermagem"></label><label style="flex:0 1 80px">Cor<input type="color" name="cor" value="${p.cor}"></label></div><label>Telefone com DDD<input name="tel" type="tel" maxlength="25" value="${esc(p.tel)}" placeholder="(79) 90000-0000"></label><p class="sub"><b>Onde trabalha</b> (para avisar dos feriados)</p>${campoC(p.uf||'',p.c)}<label class="l"><input type="checkbox" name="wa" ${p.wa?'checked':''}>Este número tem WhatsApp</label>${av||DEMO?avE?`<fieldset><legend>Avisos (só o gestor vê)</legend><label>E-mail para a agenda e os lembretes<input type="email" name="em" maxlength="120" autocomplete="off" value="${esc(avE.contatos[p.id]?.email||'')}"></label><label class="l"><input type="checkbox" name="ok" ${avE.contatos[p.id]?.ok?'checked':''}>Autorizou receber lembrete por WhatsApp</label></fieldset>`:'<p class="alt">Não consegui abrir os contatos dos avisos agora. O e-mail pode ser posto depois.</p>':'<p class="sub">O e-mail para os avisos é pedido aqui depois de conectar em Mais → Avisos automáticos.</p>'}<p class="sub">O telefone aparece para todos que têm a senha, inclusive clientes. Prefira o número da empresa. Não cadastre CPF nem dados de pacientes.</p><div class="fim">${novo?'':'<button type="button" data-a="remover" style="color:var(--alerta);margin-right:auto">Remover</button>'}${FIM}<button class="p">Salvar</button></div></form>`)}
 function dlgRodizio(){if(!ativos().length)return toast('Cadastre a equipe primeiro.');
  const k=ano+'-'+p2(mes+1)+'-',ini=k+'01',v=vigente(),fim=iso(new Date(ano,mes+1,0));
  abrir(`<h2>Gerar rodízio</h2><form data-f="rodizio"><fieldset><legend>Quem entra, nesta ordem</legend><div id="ord" class="f" style="gap:6px">${ativos().map(p=>`<div class="l" style="display:flex;align-items:center;gap:8px"><label class="l" style="flex:1"><input type="checkbox" name="q" value="${esc(p.id)}" checked>${esc(p.nome)}</label><button type="button" data-a="sobe" aria-label="Subir ${esc(p.nome)}">↑</button></div>`).join('')}</div></fieldset><label>Pessoas por dia<select name="k"><option value="0">Conforme os ajustes (${D.min.u} em dia útil, ${D.min.f} em fim de semana e feriado)</option>${Array.from({length:Math.min(20,ativos().length)},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('')}</select></label><div class="lin"><label>De<input type="date" name="a" required value="${ini<v&&v<=fim?v:ini}"></label><label>Até<input type="date" name="b" required value="${fim}"></label></div><label>Trocar de pessoa a cada<select name="n"><option value="1">1 dia</option><option value="2">2 dias</option><option value="7">7 dias (semana)</option></select></label><label>Nos dias que já têm alguém<select name="m"><option value="pula">Não mexer</option><option value="troca">Substituir</option><option value="soma">Somar à escala</option></select></label><div class="fim">${FIM}<button class="p">Gerar</button></div></form>`)}
@@ -392,7 +392,9 @@ const F={
  async dia(f){const s=f.dataset.d,n=f.n.value.trim(),q=[...f.querySelectorAll('[name=q]:checked')].map(e=>e.value),fora=(D.dias[s]?.p||[]).filter(i=>pessoa(i)?.ativo===false);const i=f.hi.value,z=f.hf.value,[pi,pf]=padrao(s),es=i!==pi||z!==pf;mudar(()=>{if(q.length||n||fora.length||es)D.dias[s]={p:[...q,...fora].slice(0,20),...(n&&{n}),...(es&&{i,f:z})};else delete D.dias[s]});fechar();desenhar()},
  async pessoa(f){const nome=f.nome.value.trim();if(!nome)return;const lc=lerC(f);if(!lc)return;const o={...lc,nome,funcao:f.funcao.value.trim(),tel:f.tel.value.trim(),wa:f.wa.checked,cor:f.cor.value};
   if(/\d{3}\.\d{3}\.\d{3}-\d\d/.test(o.tel+o.nome+o.funcao))return toast('Não cadastre CPF aqui: esta tela é vista por todos.');
-  mudar(()=>{const p=pessoa(f.dataset.id);if(p)Object.assign(p,o);else{const id=crypto.randomUUID().slice(0,8);D.pessoas.push({id,ativo:true,...o});sel=id}});fechar();desenhar()},
+  const em=f.em?.value.trim(),ok=!!f.ok?.checked,c0=avE?.contatos[f.dataset.id],muda=f.em&&((c0?.email||'')!==em.toLowerCase()||!!c0?.ok!==ok);let id=f.dataset.id;
+  mudar(()=>{const p=pessoa(id);if(p)Object.assign(p,o);else{id=crypto.randomUUID().slice(0,8);D.pessoas.push({id,ativo:true,...o});sel=id}});fechar();desenhar();
+  if(muda)try{await salvarContato(id,em,ok);toast('Pessoa e e-mail salvos. Falta escalar e publicar.')}catch(e){toast('A pessoa foi salva, mas o e-mail não: '+e.message,8000)}},
  async rodizio(f){const q=[...f.querySelectorAll('[name=q]:checked')].map(e=>e.value),a=f.a.value,b=f.b.value,n=+f.n.value,m=f.m.value;
   if(!q.length)return toast('Marque pelo menos uma pessoa.');if(b<a||soma(a,366)<b)return toast('Confira as datas: o período vai até 1 ano.');
   const k=+f.k.value;let livre=0;
@@ -435,6 +437,10 @@ async function entraGestor(g,senha){eu=g;senhaG=senha;gestor=true;sel=null;token
   av=avE=null;const w=ls.g('.av');if(w)try{const o=JSON.parse(w);av=JSON.parse(await decifrar(await derivar(senhaG,o.sal),o))}catch{}
   fechar();desenhar();checarAv();if(D.inicial&&!DEMO)dlgAjustes('Primeiro uso: escreva o seu nome, o da empresa e troque as duas senhas iniciais.')}
 async function guardarToken(){const sal=novoSal();ls.s('.tk',JSON.stringify({sal,...await cifrar(await derivar(senhaG,sal),token)}))}
+
+/* garante os contatos dos avisos carregados antes de abrir a tela da pessoa */
+async function comAv(fn){if((av||DEMO)&&!avE)try{avE=await chamar('estado')}catch{}if(gestor)fn()}
+async function salvarContato(id,email,ok){const p=pessoa(id);avE=await chamar('estado');const v=avE.contatos[id],n={...avE.contatos,[id]:{email,ok,zap:v?.zap&&inter(p.tel)===v.zap?v.zap:p.wa?p.tel:''}};await chamar('salvar',{cfg:avE.cfg,contatos:n});avE=await chamar('estado')}
 
 /* ---------- planilha colada ---------- */
 const SEMANA=/^(segunda|ter[cç]a|quarta|quinta|sexta)(-feira)?$|^(s[aá]bado|domingo|seg|ter|qua|qui|sex|s[aá]b|dom)\.?$/i;
@@ -557,7 +563,7 @@ async function publicar(forcar=false){
   if(r.status===403)throw Object.assign(Error('Esta chave não tem permissão neste repositório.'),{tk:1});
   if(!r.ok&&r.status!==404)throw Error('O GitHub não respondeu (erro '+r.status+').');
   let sha;if(r.ok){const j=await r.json();sha=j.sha;if(!forcar&&!await mesmaBase(j.content))return abrir('<h2>A escala mudou em outro aparelho</h2><div class="f"><p>Alguém publicou depois que você abriu esta tela. Se continuar, a sua versão substitui a dessa pessoa.</p><div class="fim"><button data-a="descartar">Descartar a minha</button><button class="p" data-a="forcar">Publicar a minha</button></div></div>')}
-  const ant=[D.rev,D.em],anth=D.hist;D.rev=Math.max(D.rev,revBase)+1;D.em=new Date().toISOString();D.hist=[...anth,{em:D.em,por:eu.nome}].slice(-30);
+  const ant=[D.rev,D.em],anth=D.hist;D.rev=Math.max(D.rev,revBase)+1;D.em=new Date().toISOString();D.hist=[...anth,{em:D.em,por:eu.nome}].slice(-30);if(av)D.av=true;
   const txt=await envelope();
   const w=await fetch(url,{method:'PUT',headers:cab,body:JSON.stringify({message:'Atualiza a escala de sobreaviso',content:b64(enc.encode(txt)),...(sha&&{sha})})}).catch(e=>{[D.rev,D.em]=ant;D.hist=anth;throw e});
   if(!w.ok){[D.rev,D.em]=ant;D.hist=anth;if(w.status===409||w.status===422)throw Error('Outra gravação aconteceu junto. Publique de novo.');throw Object.assign(Error('A chave não tem permissão para gravar neste repositório.'),{tk:w.status===403||w.status===404||w.status===401})}
@@ -587,7 +593,7 @@ async function copiar(){const n=new Date(ano,mes+1,0).getDate();let t=`*Sobreavi
 const ir=n=>{const d=new Date(ano,mes+n,1);ano=d.getFullYear();mes=d.getMonth();desenhar()};
 const A={
  ant:()=>ir(-1),prox:()=>ir(1),hoje(){const d=de(vigente());ano=d.getFullYear();mes=d.getMonth();desenhar()},
- fechar,copiar,ics,baixar,publicar:()=>publicar(),rodizio:dlgRodizio,avisos:()=>dlgAvisos(),colar:dlgColar,mais:dlgMais,feriados:dlgFeriados,gestores:dlgGestores,relatorio:dlgRel,ausencias:dlgAus,trocar:dlgTroca,ajustes:()=>dlgAjustes(),token:()=>dlgToken(),nova:()=>dlgPessoa(),
+ fechar,copiar,ics,baixar,publicar:()=>publicar(),rodizio:dlgRodizio,avisos:()=>dlgAvisos(),colar:dlgColar,mais:dlgMais,feriados:dlgFeriados,gestores:dlgGestores,relatorio:dlgRel,ausencias:dlgAus,trocar:dlgTroca,ajustes:()=>dlgAjustes(),token:()=>dlgToken(),nova:()=>comAv(()=>dlgPessoa()),
  imprimir(){DEMO?toast('Disponível na versão publicada: sai em uma folha A4 deitada.'):print()},
  async avTeste(b){b.disabled=true;try{await chamar('testar',{id:b.dataset.i,nome:pessoa(b.dataset.i).nome,canal:b.dataset.c});toast(DEMO?'Demonstração: nada foi enviado.':b.dataset.c==='zap'?'Na fila. O agente envia na próxima busca.':'E-mail de teste enviado.')}catch(e){toast(e.message,6000)}b.disabled=false},
  async roboOn(){try{const r=await chamar('robo',{ligar:true});avE.cfg.robo=true;dlgRobo(r.chaveRobo)}catch(e){toast(e.message,6000)}},
@@ -603,7 +609,7 @@ const A={
  async pedir(){const p=pessoa(sel),s=futuros(sel)[0],t=`Oi! Estou de sobreaviso em ${curta(s)} e preciso trocar. Você consegue ficar no meu lugar? Se sim, me avise para eu confirmar com o gestor. ${p.nome}`;try{await navigator.clipboard.writeText(t);toast('Mensagem copiada. Mande ao colega; o gestor confirma a troca.',6000)}catch{abrir(`<h2>Pedir troca</h2><div class="f"><textarea rows="5" readonly>${esc(t)}</textarea><div class="fim"><button data-a="fechar">Fechar</button></div></div>`)}},
  gestor(){abrir(`<h2>Entrar como gestor</h2><form data-f="gestor"><label>Senha do gestor<input name="s" type="password" required autocomplete="off"></label><p class="erro" role="alert"></p><div class="fim">${FIM}<button class="p">Entrar</button></div></form>`)},
  desfazer(){if(desfaz.length){D=JSON.parse(desfaz.pop());eu=D.gestores.find(g=>g.id===eu.id)||eu;sujo=desfaz.length>0||sujo;if(sel&&!pessoa(sel))sel=null;desenhar()}},
- editar:()=>dlgPessoa(pessoa(sel)),soltar(){sel=null;desenhar()},
+ editar:()=>comAv(()=>dlgPessoa(pessoa(sel))),soltar(){sel=null;desenhar()},
  remover(){const p=pessoa(sel),v=vigente();mudar(()=>{for(const s of Object.keys(D.dias))if(s>=v)por(s,p.id,false);D.aus=D.aus.filter(x=>x.p!==p.id);p.ativo=false;p.tel=''});sel=null;fechar();desenhar();toast(p.nome+' saiu da equipe e dos próximos dias. O histórico fica.')},
  sobe(b){const l=b.parentNode;l.previousElementSibling&&l.parentNode.insertBefore(l,l.previousElementSibling)},
  sairG(){if(sujo)return abrir('<h2>Sair sem publicar?</h2><div class="f"><p>As alterações que ainda não foram publicadas serão perdidas.</p><div class="fim"><button data-a="descartar">Sair e perder</button><button class="p" data-a="fechar">Continuar editando</button></div></div>');fimG();desenhar()},
