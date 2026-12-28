@@ -6,7 +6,7 @@
 <html lang="pt-BR" data-repo="" data-dados="escala.json" data-dominios="ossolutionbr.github.io oliveirabrl.github.io">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JI7QCIS8yAE/KY5lVWGUNr/qJOoZMyfh0l2DcPI+57A='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self' https://api.github.com https://*.github.io https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LpKhM6EZdD6Pd//qIrGhPJeXj+o3+iXIGhgoAj+6H8s='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self' https://api.github.com https://*.github.io https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -190,7 +190,7 @@ legend{font-weight:700;font-size:14px;padding:0 5px}
   </aside>
   <div id="imp"></div>
  </main>
- <footer><span id="lic"></span><span class="esc"><button data-a="ajuda">Ajuda</button><button data-a="priv">Privacidade</button><button data-a="sair">Sair</button> v1.6.0</span><span class="os">Desenvolvido por <b>OS</b> <u>|</u> SOLUTION</span></footer>
+ <footer><span id="lic"></span><span class="esc"><button data-a="ajuda">Ajuda</button><button data-a="priv">Privacidade</button><button data-a="sair">Sair</button> v1.6.1</span><span class="os">Desenvolvido por <b>OS</b> <u>|</u> SOLUTION</span></footer>
 </div>
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" hidden></div>
@@ -462,7 +462,7 @@ const F={
 };
 async function entraGestor(g,senha){eu=g;senhaG=senha;gestor=true;sel=null;token=seg?.token||'';revBase=D.rev;const t=!token&&ls.g('.tk');if(t)try{const o=JSON.parse(t);token=await decifrar(await derivar(senhaG,o.sal),o)}catch{}
   avE=null;av=seg?.av||null;const w=!av&&ls.g('.av');if(w)try{const o=JSON.parse(w);av=JSON.parse(await decifrar(await derivar(senhaG,o.sal),o))}catch{}
-  fechar();desenhar();checarAv();if(D.inicial&&!DEMO)dlgAjustes('Primeiro uso: escreva o seu nome, o da empresa e troque as duas senhas iniciais.')}
+  const levar=D.auto&&av&&!seg?.av;if(levar)sujo=true;fechar();desenhar();checarAv();if(levar)toast('Os avisos deste aparelho ainda não estão nos outros. Toque em Publicar.',12000);if(D.inicial&&!DEMO)dlgAjustes('Primeiro uso: escreva o seu nome, o da empresa e troque as duas senhas iniciais.')}
 async function guardarToken(){if(D.auto)return;const sal=novoSal();ls.s('.tk',JSON.stringify({sal,...await cifrar(await derivar(senhaG,sal),token)}))}
 
 /* garante os contatos dos avisos carregados antes de abrir a tela da pessoa */
@@ -594,7 +594,7 @@ async function publicar(forcar=false){
   const txt=await envelope();
   const w=await fetch(url,{method:'PUT',headers:cab,body:JSON.stringify({message:'Atualiza a escala de sobreaviso',content:b64(enc.encode(txt)),...(sha&&{sha})})}).catch(e=>{[D.rev,D.em]=ant;D.hist=anth;throw e});
   if(!w.ok){[D.rev,D.em]=ant;D.hist=anth;if(w.status===409||w.status===422)throw Error('Outra gravação aconteceu junto. Publique de novo.');throw Object.assign(Error('A chave não tem permissão para gravar neste repositório.'),{tk:w.status===403||w.status===404||w.status===401})}
-  envBase=txt;revBase=D.rev;sujo=false;desfaz=[];if(ls.g('.k'))ls.s('.k',JSON.stringify({sal:acesso.sal,raw:acesso.raw}));const x=await avisarEquipe();toast('Publicado. Todos veem a escala nova em 1 a 2 minutos.'+x,x.includes('não')?12000:6000);if(D.auto){ls.s('.tk',null);ls.s('.av',null);seg={token,av}}const fn=aposPub;aposPub=null;if(fn)fn()
+  envBase=txt;revBase=D.rev;sujo=false;desfaz=[];if(ls.g('.k'))ls.s('.k',JSON.stringify({sal:acesso.sal,raw:acesso.raw}));const x=await avisarEquipe();toast('Publicado. Todos veem a escala nova em 1 a 2 minutos.'+x,x.includes('não')?12000:6000);if(D.auto){ls.s('.tk',null);if(av)ls.s('.av',null);seg={token,av}}const fn=aposPub;aposPub=null;if(fn)fn()
  }catch(e){if(e.tk){token='';querPub=true;dlgToken(e.message)}else toast(e.message==='Failed to fetch'?'Sem conexão. Nada foi publicado; tente de novo.':e.message,6000)}
  finally{ocupado=false;desenhar()}}
 let envBase='';
